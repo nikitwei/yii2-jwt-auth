@@ -9,7 +9,12 @@ $config = [
     'bootstrap' => ['log'],
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
-        '@npm'   => '@vendor/npm-asset',
+        '@npm' => '@vendor/npm-asset',
+    ],
+    'modules' => [
+        'v1' => [
+            'class' => 'app\modules\v1\Module',
+        ],
     ],
     'components' => [
         'request' => [
@@ -20,8 +25,10 @@ $config = [
             'class' => 'yii\caching\FileCache',
         ],
         'user' => [
-            'identityClass' => 'app\models\User',
-            'enableAutoLogin' => true,
+            'identityClass' => 'app\models\MsUser',
+            'enableAutoLogin' => false,
+            'enableSession' => false, // Disable sessions for API
+            'loginUrl' => null, // Disable redirect to login page
         ],
         'errorHandler' => [
             'errorAction' => 'site/error',
@@ -42,14 +49,20 @@ $config = [
             ],
         ],
         'db' => $db,
-        /*
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                'POST v1/auth/sign-up' => 'v1/auth/sign-up',
+                'POST v1/auth/sign-in' => 'v1/auth/sign-in',
+                'POST v1/auth/sign-out' => 'v1/auth/sign-out',
+                'GET v1/users' => 'v1/user/index',
+                'GET v1/users/<id:\d+>' => 'v1/user/view',
+                'POST v1/users' => 'v1/user/create',
+                'PUT v1/users/<id:\d+>' => 'v1/user/update',
+                'DELETE v1/users/<id:\d+>' => 'v1/user/delete',
             ],
         ],
-        */
     ],
     'params' => $params,
 ];

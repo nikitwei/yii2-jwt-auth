@@ -9,6 +9,8 @@ namespace app\commands;
 
 use yii\console\Controller;
 use yii\console\ExitCode;
+use yii\helpers\BaseConsole;
+use yii\helpers\Console;
 
 /**
  * This command echoes the first argument that you have entered.
@@ -25,10 +27,9 @@ class HelloController extends Controller
      * @param string $message the message to be echoed.
      * @return int Exit code
      */
-    public function actionIndex($message = 'hello world')
+    public function actionIndex($message = 'yo man!!!')
     {
-        echo $message . "\n";
-
+        $this->stderr(Console::ansiFormat($message . "\n", [BaseConsole::FG_RED]));
         return ExitCode::OK;
     }
 }
